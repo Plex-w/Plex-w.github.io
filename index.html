@@ -4741,31 +4741,6 @@ body {
     link.addEventListener("pointerenter", prefetchHero, { once: true, passive: true });
     link.addEventListener("touchstart", prefetchHero, { once: true, passive: true });
   });
-
-  // Warm the portfolio hero after the landing background is already playing.
-  // The poster still covers the first frame; this only removes the later wait.
-  const connection = navigator.connection || {};
-  const autoPrefetch = () => {
-    if (started || connection.saveData) return;
-    const begin = () => {
-      if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(prefetchHero, { timeout: 3500 });
-      } else {
-        window.setTimeout(prefetchHero, 1800);
-      }
-    };
-    const homeVideo = document.getElementById("hero-video");
-    // Start warm-up once the landing frame can play, with a slow-network fallback.
-    window.setTimeout(begin, 6500);
-    if (homeVideo && homeVideo.readyState < 3) {
-      homeVideo.addEventListener("canplay", () => window.setTimeout(begin, 2200), { once: true });
-    } else {
-      window.setTimeout(begin, 2200);
-    }
-  };
-
-  if (document.readyState === "complete") window.setTimeout(autoPrefetch, 1200);
-  else window.addEventListener("load", () => window.setTimeout(autoPrefetch, 1200), { once: true });
 })();
 </script>
 </body>
