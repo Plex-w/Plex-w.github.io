@@ -3484,6 +3484,114 @@ body {
       scroll-behavior: auto;
     }
   }
+</style><style id="mobile-left-index-final">
+  @media (max-width: 900px) {
+    body.entry {
+      height: 100svh;
+      min-height: 100svh;
+      overflow: hidden !important;
+    }
+
+    .entry-shell {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .mobile-works-index,
+    .entry-footer__index {
+      display: none !important;
+    }
+
+    /* Editorial index rail on the left, clear of the central hero artwork. */
+    .chapter-index {
+      display: flex !important;
+      flex-direction: column;
+      top: max(96px, calc(env(safe-area-inset-top) + 88px));
+      left: max(var(--gutter), calc(env(safe-area-inset-left) + 14px));
+      width: min(148px, 42vw);
+      padding: 9px 8px 4px 10px;
+      border: 0;
+      border-left: 1px solid rgba(238, 233, 222, 0.2);
+      border-radius: 0 10px 10px 0;
+      background: linear-gradient(
+        90deg,
+        rgba(4, 8, 7, 0.6) 0%,
+        rgba(4, 8, 7, 0.24) 64%,
+        rgba(4, 8, 7, 0) 100%
+      );
+      box-shadow: none;
+    }
+
+    .chapter-index::before {
+      display: none;
+    }
+
+    .chapter-index__title {
+      margin-bottom: 3px;
+      color: rgba(238, 233, 222, 0.56);
+      font-size: 7px;
+      letter-spacing: 0.11em;
+      white-space: nowrap;
+    }
+
+    .chapter-index a {
+      grid-template-columns: 17px minmax(0, 1fr) 9px;
+      gap: 5px;
+      min-height: 44px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(238, 233, 222, 0.1);
+    }
+
+    .chapter-index a:last-child {
+      border-bottom: 0;
+    }
+
+    .chapter-index__rule {
+      display: none;
+    }
+
+    .chapter-index__num {
+      font-size: 7px;
+      letter-spacing: 0;
+    }
+
+    .chapter-index__label {
+      font-size: 9.5px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chapter-index__arrow {
+      color: var(--scene-accent);
+      font-size: 8px;
+      opacity: 0.68;
+      transform: none;
+    }
+
+    .js .entry .chapter-index a {
+      opacity: 1;
+      transform: none;
+    }
+
+    .chapter-index a:hover .chapter-index__arrow,
+    .chapter-index a:focus-visible .chapter-index__arrow {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 900px) and (max-height: 700px) {
+    .chapter-index {
+      top: max(86px, calc(env(safe-area-inset-top) + 78px));
+      padding-top: 8px;
+      padding-bottom: 4px;
+    }
+
+    .chapter-index__label {
+      font-size: 9px;
+    }
+  }
 </style></head>
   <body class="entry">
     <div
