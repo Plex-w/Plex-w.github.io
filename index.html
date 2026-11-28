@@ -3276,6 +3276,7 @@ body {
         <video
           class="cosmos__video"
           id="hero-video"
+          autoplay
           muted
           loop
           playsinline webkit-playsinline
@@ -3736,6 +3737,8 @@ body {
     video.muted = true;
     video.loop = true;
     video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.disableRemotePlayback = true;
 
     const startPlayback = () => {
       if (videoLoadStarted) playVideo();

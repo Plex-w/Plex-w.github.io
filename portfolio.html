@@ -22500,6 +22500,7 @@ body {
           <video
             class="hero__video"
             id="hero-video"
+            autoplay
             muted
             loop
             playsinline webkit-playsinline
@@ -24497,6 +24498,8 @@ window.MEDIA_DATA = {
     heroVideo.loop = true;
     heroVideo.preload = "auto";
     heroVideo.setAttribute("playsinline", "");
+    heroVideo.setAttribute("webkit-playsinline", "");
+    heroVideo.disableRemotePlayback = true;
 
     const playHeroVideo = () => {
       if (!heroLoaded || !heroVideo.getAttribute("src") || !heroVideo.paused) {
@@ -28857,5 +28860,35 @@ window.MEDIA_DATA = {
 })();
 </script>
 
+
+<script>
+(() => {
+  const layers = () =>
+    document.querySelectorAll(
+      "#hero-video, .about-stage__video, .work-bg__video, #contact-background-video"
+    );
+
+  const resume = () => {
+    layers().forEach((video) => {
+      video.muted = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      if (video.paused && video.readyState >= 2) {
+        const attempt = video.play();
+        if (attempt?.catch) attempt.catch(() => {});
+      }
+    });
+  };
+
+  ["pointerup", "touchend", "click"].forEach((name) => {
+    document.addEventListener(name, resume, { passive: true });
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) resume();
+  });
+  window.addEventListener("pageshow", resume);
+  window.setTimeout(resume, 800);
+})();
+</script>
 </body>
 </html>
