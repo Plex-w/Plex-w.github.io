@@ -3280,6 +3280,210 @@ body {
       transform: none;
     }
   }
+</style><style id="mobile-works-section">
+  .mobile-works-index {
+    display: none;
+  }
+
+  .entry-footer__index {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.entry {
+      height: auto;
+      min-height: 100svh;
+      overflow-x: hidden;
+      overflow-y: visible;
+    }
+
+    .entry-shell {
+      height: auto;
+      min-height: 100svh;
+    }
+
+    .chapter-index {
+      display: none !important;
+    }
+
+    .entry-footer {
+      pointer-events: none;
+    }
+
+    .entry-footer__index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      margin-left: auto;
+      padding: 7px 11px;
+      border: 1px solid rgba(238, 233, 222, 0.18);
+      border-radius: 999px;
+      color: rgba(238, 233, 222, 0.8);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      pointer-events: auto;
+    }
+
+    .entry-footer__index span {
+      color: var(--scene-accent);
+      font-size: 10px;
+    }
+
+    .mobile-works-index {
+      position: relative;
+      z-index: 12;
+      display: block;
+      padding: 30px var(--gutter) max(54px, calc(env(safe-area-inset-bottom) + 36px));
+      border-top: 1px solid rgba(238, 233, 222, 0.1);
+      background:
+        linear-gradient(180deg, rgba(4, 7, 6, 0.03) 0, rgba(4, 7, 6, 0.92) 72px, #040807 160px),
+        #040807;
+      color: var(--bone);
+      scroll-margin-top: 16px;
+    }
+
+    .mobile-works-index__inner {
+      width: min(560px, 100%);
+      margin-inline: auto;
+    }
+
+    .mobile-works-index__kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(238, 233, 222, 0.58);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .mobile-works-index__head h2 {
+      margin-top: 12px;
+      color: var(--bone);
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+    }
+
+    .mobile-works-index__head > p:last-child {
+      max-width: 34em;
+      margin-top: 10px;
+      color: rgba(238, 233, 222, 0.6);
+      font-size: 0.8rem;
+      line-height: 1.75;
+    }
+
+    .mobile-works-index__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .mobile-works-card {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 14px;
+      align-items: center;
+      gap: 8px;
+      min-height: 76px;
+      padding: 12px 10px;
+      border: 1px solid rgba(238, 233, 222, 0.14);
+      border-radius: 13px;
+      background:
+        linear-gradient(145deg, rgba(17, 28, 23, 0.9), rgba(6, 10, 8, 0.82));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+      color: var(--bone);
+      transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.35s var(--ease-out);
+    }
+
+    .mobile-works-card:active {
+      transform: scale(0.985);
+    }
+
+    .mobile-works-card__num {
+      color: var(--card-accent);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .mobile-works-card__body {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-works-card__body strong {
+      overflow: hidden;
+      color: rgba(238, 233, 222, 0.94);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mobile-works-card__body small {
+      overflow: visible;
+      color: rgba(238, 233, 222, 0.46);
+      font-size: 0.58rem;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    .mobile-works-card__arrow {
+      align-self: start;
+      margin-top: 2px;
+      color: var(--card-accent);
+      font-size: 9px;
+      line-height: 1;
+      opacity: 0.72;
+    }
+
+    .mobile-works-index__all {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-top: 12px;
+      padding: 0 14px;
+      border: 1px solid rgba(238, 233, 222, 0.16);
+      border-radius: 12px;
+      background: rgba(10, 18, 15, 0.64);
+      color: rgba(238, 233, 222, 0.86);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-works-index__all span {
+      color: var(--scene-accent);
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 </style></head>
   <body class="entry">
     <div
@@ -3494,8 +3698,81 @@ body {
         <p class="entry-footer__right">
           78 IMAGES <span>/</span> 02 H5 <span>/</span> 06 VIDEOS
         </p>
+        <a class="entry-footer__index" href="#mobile-works-index">
+          作品索引 <span aria-hidden="true">↓</span>
+        </a>
       </footer>
     </div>
+
+
+    <section class="mobile-works-index" id="mobile-works-index" aria-labelledby="mobile-index-title">
+      <div class="mobile-works-index__inner">
+        <header class="mobile-works-index__head">
+          <p class="mobile-works-index__kicker">
+            <span class="status-dot" aria-hidden="true"></span>
+            INDEX / 作品索引
+          </p>
+          <h2 id="mobile-index-title">六个章节，六种设计能力</h2>
+          <p>从界面系统、AIGC 绘本到三维、海报、融媒体与视频，按章节浏览完整作品。</p>
+        </header>
+
+        <nav class="mobile-works-index__grid" aria-label="移动端作品索引">
+          <a class="mobile-works-card" href="portfolio.html#work-ui" data-enter-link data-accent="#9edfc9" style="--card-accent: #9edfc9">
+            <span class="mobile-works-card__num">01</span>
+            <span class="mobile-works-card__body">
+              <strong>UI 界面与交互</strong>
+              <small>25 张图片 · 交互设计</small>
+            </span>
+            <span class="mobile-works-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="mobile-works-card" href="portfolio.html#work-aigc" data-enter-link data-accent="#d8b28e" style="--card-accent: #d8b28e">
+            <span class="mobile-works-card__num">02</span>
+            <span class="mobile-works-card__body">
+              <strong>AIGC 应用</strong>
+              <small>34 张图片 · 绘本创作</small>
+            </span>
+            <span class="mobile-works-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="mobile-works-card" href="portfolio.html#work-three-d" data-enter-link data-accent="#aebbd8" style="--card-accent: #aebbd8">
+            <span class="mobile-works-card__num">03</span>
+            <span class="mobile-works-card__body">
+              <strong>三维视觉创意</strong>
+              <small>13 张图片 · 空间表达</small>
+            </span>
+            <span class="mobile-works-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="mobile-works-card" href="portfolio.html#work-posters" data-enter-link data-accent="#d7aaa0" style="--card-accent: #d7aaa0">
+            <span class="mobile-works-card__num">04</span>
+            <span class="mobile-works-card__body">
+              <strong>海报设计</strong>
+              <small>06 张图片 · 视觉传达</small>
+            </span>
+            <span class="mobile-works-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="mobile-works-card" href="portfolio.html#work-digital-media" data-enter-link data-accent="#e0ad84" style="--card-accent: #e0ad84">
+            <span class="mobile-works-card__num">05</span>
+            <span class="mobile-works-card__body">
+              <strong>融媒体 / H5</strong>
+              <small>02 个线上项目 · 互动传播</small>
+            </span>
+            <span class="mobile-works-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="mobile-works-card" href="portfolio.html#work-video-edit" data-enter-link data-accent="#c3a9d1" style="--card-accent: #c3a9d1">
+            <span class="mobile-works-card__num">06</span>
+            <span class="mobile-works-card__body">
+              <strong>视频剪辑</strong>
+              <small>06 支视频 · 剪辑叙事</small>
+            </span>
+            <span class="mobile-works-card__arrow" aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <a class="mobile-works-index__all" href="portfolio.html" data-enter-link>
+          查看全部作品
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
 
     <div class="entry-flash" aria-hidden="true"></div>
     <div class="entry-cursor" aria-hidden="true">
