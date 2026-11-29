@@ -3671,7 +3671,8 @@ body {
           preload="none"
           poster="assets/video/home-loop-poster.webp"
         >
-          <source src="assets/video/home-loop-2k-fast.mp4?v=2" type="video/mp4" />
+          <source media="(min-width: 901px)" src="assets/video/home-loop-2k-fast.mp4?v=2" type="video/mp4" />
+          <source media="(max-width: 900px)" src="assets/video/home-loop-2k-mobile.mp4?v=3" type="video/mp4" />
         </video>
       </div>
       <canvas class="cosmos__dust" id="cosmos-canvas"></canvas>

@@ -18776,7 +18776,8 @@ body {
 
 
 </style>
-    <link rel="preload" href="assets/video/hero-portfolio-720-fast.mp4?v=2" as="video" type="video/mp4" />
+    <link rel="preload" href="assets/video/hero-portfolio-720-fast.mp4?v=2" as="video" type="video/mp4" media="(min-width: 901px)" />
+    <link rel="preload" href="assets/video/hero-portfolio-720-mobile.mp4?v=3" as="video" type="video/mp4" media="(max-width: 900px)" />
     <link rel="preload" href="assets/video/hero-portfolio-poster.webp" as="image" fetchpriority="high" />
   
 <style id="td-spacing-tune">
@@ -22506,7 +22507,6 @@ body {
             playsinline webkit-playsinline
             preload="auto"
             poster="assets/video/hero-portfolio-poster.webp"
-            src="assets/video/hero-portfolio-720-fast.mp4?v=2"
           ></video>
         </div>
         <div class="hero__veil" aria-hidden="true"></div>
@@ -22578,7 +22578,8 @@ body {
                 poster="assets/video/about-background-poster.webp"
                 tabindex="-1"
               >
-                <source src="assets/video/about-background.mp4" type="video/mp4" />
+                <source media="(min-width: 901px)" src="assets/video/about-background.mp4" type="video/mp4" />
+                <source media="(max-width: 900px)" src="assets/video/about-background-mobile.mp4?v=3" type="video/mp4" />
               </video>
             </div>
             <div class="about-stage__veil" aria-hidden="true"></div>
@@ -23028,7 +23029,8 @@ body {
             tabindex="-1"
             disablepictureinpicture
           >
-            <source src="assets/video/work-background-720.mp4" type="video/mp4" />
+            <source media="(min-width: 901px)" src="assets/video/work-background-720.mp4" type="video/mp4" />
+            <source media="(max-width: 900px)" src="assets/video/work-background-720-mobile.mp4?v=3" type="video/mp4" />
           </video>
           <div class="work-bg__veil"></div>
         </div>
@@ -24489,10 +24491,12 @@ window.MEDIA_DATA = {
   const heroVideo = $("#hero-video");
 
   if (heroVideo) {
-    const heroSource = heroVideo.querySelector("source");
-    const heroSrc = heroVideo.getAttribute("src") || heroSource?.src;
+    const heroIsMobile = window.matchMedia("(max-width: 900px)").matches;
+    const heroSrc = heroIsMobile
+      ? "assets/video/hero-portfolio-720-mobile.mp4?v=3"
+      : "assets/video/hero-portfolio-720-fast.mp4?v=2";
     let heroLoaded = Boolean(heroSrc);
-    if (heroSource) heroSource.remove();
+    heroVideo.src = heroSrc;
 
     heroVideo.muted = true;
     heroVideo.loop = true;
@@ -24781,7 +24785,9 @@ window.MEDIA_DATA = {
   if (contactBackgroundVideo) {
     const contactVideoSource = document.createElement("source");
     contactVideoSource.type = "video/mp4";
-    contactVideoSource.src = "assets/video/contact-background-personal-720.mp4?v=2";
+    contactVideoSource.src = window.matchMedia("(max-width: 900px)").matches
+      ? "assets/video/contact-background-personal-720-mobile.mp4?v=3"
+      : "assets/video/contact-background-personal-720.mp4?v=2";
     contactBackgroundVideo.appendChild(contactVideoSource);
 
     contactBackgroundVideo.muted = true;
